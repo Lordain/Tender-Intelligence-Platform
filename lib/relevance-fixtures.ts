@@ -1404,9 +1404,9 @@ export const RELEVANCE_FIXTURES: RelevanceFixture[] = [
   {
     title: "ADQUISICION E INSTALACION DE DISPOSITIVOS Y EQUIPOS DE CONECTIVIDAD PARA EL MEJORAMIENTO; MANTENIMIENTO Y AMPLIACION DEL SISTEMA DE CIRCUITO CERRADO DE TELEVISION (CCTV) Y DEL SISTEMA INTEGRADO DE EME",
     expectedTier: "standard",
-    note: "Real row, STICS-LP-009-2026, COP 3.25bn (~$1.0M), 90 days. At COP 3289 (2026-11-13) the real amount reads ~$988k, under the $1M floor, so the amount here was raised to COP 3.35bn (~$1.02M) to keep testing the side of the floor this case was written for. The CCTV buildout NEW_BUILD_OR_PURCHASE's comment names as one to keep: that guard got it past the maintenance rule, and the 90-day delivery then dropped it anyway. 常规, not 中型: CCTV is scale-capped.",
+    note: "Real row, STICS-LP-009-2026, COP 3.25bn (~$1.0M), 90 days. At COP 3289 (2026-11-13) the real amount reads ~$988k, under the $1M floor, so the amount here was raised to COP 3.35bn (~$1.02M) to keep testing the side of the floor this case was written for; at COP 3493 (2026-12-01) that read ~$959k, so it is now COP 3.55bn (~$1.016M). The CCTV buildout NEW_BUILD_OR_PURCHASE's comment names as one to keep: that guard got it past the maintenance rule, and the 90-day delivery then dropped it anyway. 常规, not 中型: CCTV is scale-capped.",
     scopeType: "equipment", governmentLevel: "state", industries: ["ict_telecom"], procedureType: "Licitación pública",
-    structuredDurationDays: 90, estimatedValue: 3_350_000_000, currency: "COP", country: "Colombia",
+    structuredDurationDays: 90, estimatedValue: 3_550_000_000, currency: "COP", country: "Colombia",
   },
   {
     title: "ADQUISICIÓN DE UN VEHÍCULO DE BOMBEROS TIPO ESCALERA PARA EL CUERPO DE BOMBEROS OFICIAL DE MONTERÍA",
@@ -2085,8 +2085,8 @@ export const RELEVANCE_FIXTURES: RelevanceFixture[] = [
   {
     title: "ADQUISICION E INSTALACION DE DISPOSITIVOS Y EQUIPOS DE CONECTIVIDAD PARA EL MEJORAMIENTO, MANTENIMIENTO Y AMPLIACION DEL SISTEMA DE CIRCUITO CERRADO DE TELEVISION (CCTV) Y DEL SISTEMA INTEGRADO DE EMERGENCIAS SIES 123, OPERADO Y MONITOREADO POR LA POLICIA NACIONAL DEL DEPARTAMENTO DE RISARALDA",
     expectedTier: "standard",
-    note: "STICS-LP-009-2026, COP 3,249,120,313 (~USD 1.0M); raised to COP 3.35bn (~$1.02M) at COP 3289 (2026-11-13), when the real amount fell just under the $1M floor. A real CCTV/SIES buildout — adquisición e instalación, with the upkeep word in the middle of the scope.",
-    country: "Colombia", scopeType: "equipment", estimatedValue: 3350000000, currency: "COP",
+    note: "STICS-LP-009-2026, COP 3,249,120,313 (~USD 1.0M); raised to COP 3.35bn (~$1.02M) at COP 3289 (2026-11-13), when the real amount fell just under the $1M floor, and to COP 3.55bn (~$1.016M) at COP 3493 (2026-12-01) for the same reason. A real CCTV/SIES buildout — adquisición e instalación, with the upkeep word in the middle of the scope.",
+    country: "Colombia", scopeType: "equipment", estimatedValue: 3550000000, currency: "COP",
   },
   {
     title: "MANTENIMIENTO Y REHABILITACIÓN DE LA VÍA TERCIARIA DEL MUNICIPIO DE GUADUAS",

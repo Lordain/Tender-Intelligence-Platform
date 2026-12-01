@@ -34,13 +34,20 @@ check("小额 Selección Abreviada 仍然不进", isIngestedColombiaModalidad("S
 
 console.log("\n整体（9 月 153 条）");
 const kept = mapped.filter((t) => t && t.relevance.tier !== "excluded");
-check("留下 12 个不同的项目", new Set(kept.map((t) => t!.tenderNumber)).size, 12);
+// 12 at COP 3289; 10 from COP 3493 (2026-12-01 FX refresh): the 9 ambulances
+// (COP 3.35bn) and the dotación tecnológica (COP 3.36bn) now read ~$960k,
+// under the $1M floor. Real rows, so the count follows the rate, not the
+// other way round.
+check("留下 10 个不同的项目", new Set(kept.map((t) => t!.tenderNumber)).size, 10);
 check("留下的都在 100 万美元以上", kept.every((t) => (t!.estimatedValue ?? 0) / 3200 >= 1_000_000), true);
 
 console.log("\n留下的");
 check("警用摩托车 → 中型、车辆", [byName("ADQUISICION DE MOTOCICLETAS PARA EL FORTALECIMIENTO")?.relevance.tier, byName("ADQUISICION DE MOTOCICLETAS PARA EL FORTALECIMIENTO")?.industries], ["significant", ["vehicles"]]);
 check("9 辆救护车 → 医疗+车辆", byName("ADQUISICIÓN DE 9 AMBULANCIAS")?.industries, ["healthcare", "vehicles"]);
-check("LED 路灯（「用于路灯维护」是用途，不是维修合同）→ 中型、电力", [byName("COMPRAVENTA DE LUMINARIAS")?.relevance.tier, byName("COMPRAVENTA DE LUMINARIAS")?.industries], ["significant", ["power"]]);
+// The point is that it is KEPT (not read as a maintenance contract). Its tier
+// is the amount: COP 17.45bn was $5.31M at COP 3289 (中型) and is $4.997M at
+// COP 3493 (2026-12-01), just under the $5M line, so 常规.
+check("LED 路灯（「用于路灯维护」是用途，不是维修合同）→ 保留（常规）、电力", [byName("COMPRAVENTA DE LUMINARIAS")?.relevance.tier, byName("COMPRAVENTA DE LUMINARIAS")?.industries], ["standard", ["power"]]);
 check("网络安全方案（「含安装、支持和保修」是附带）→ ICT", byName("Adquirir una solución integral de ciberseguridad")?.industries, ["ict_telecom"]);
 check("塞萨尔省视频监控和无线电通信 → 中型、ICT", byName("FORTALECIMIENTO DEL SISTEMA INTEGRADO DE EMERGENCIA")?.relevance.tier, "significant");
 

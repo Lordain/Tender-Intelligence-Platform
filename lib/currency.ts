@@ -9,6 +9,24 @@ import type { Locale } from "@/types/tender";
  * figures — the UI should read as "approximately" even where it doesn't
  * say so literally.
  *
+ * Refreshed 2026-12-01 by the monthly FX Routine: only the rows more than 5%
+ * off moved:
+ *
+ *   MXN 18.49 -> 19.70   (6.5%: open.er-api.com 19.6917 / frankfurter (ECB)
+ *                         2026-11-30 19.6989; Mexican amounts read about 6%
+ *                         too high in dollars)
+ *   COP 3289  -> 3493    (6.2%: open.er-api.com 3490.53 / Banco de la
+ *                         República TRM 2026-12-01 3495.77, datos.gov.co)
+ *
+ * The rest stayed inside 5%: CLP 1033.1 (5.0% on the line, not over it:
+ * 1031.27 market / 1034.97 dólar observado 2026-12-01, mindicador.cl),
+ * ARS 1610 (4.2%, BCRA Comunicación A 3500 2026-11-30 / open.er-api.com
+ * 1608.5), EUR 1.0894 (2.7%: 1.0890 / ECB 1.0894), GBP 1.3046 (1.5%),
+ * PEN 3.478 (1.1%, single source), BRL 5.559 (0.9%: 5.558 / ECB 5.5593),
+ * DOP 60.33, BOB 11.88 (market rate as agreed 2026-10-09), GYD 209.2,
+ * GTQ 7.66; UF 41,446.78 and UTM 72,802 CLP (mindicador.cl 2026-12-01) /
+ * 1033 give 40.12 and 70.48 dollars (4.1% and 3.9%).
+ *
  * Refreshed 2026-11-13 (user: 刷新一下网站的汇率), on the 2026-10-15 rule —
  * every row more than 1.5% off moved:
  *
@@ -96,8 +114,8 @@ import type { Locale } from "@/types/tender";
  */
 export const USD_RATES: Record<string, number> = {
   USD: 1,
-  MXN: 1 / 18.49,
-  COP: 1 / 3289,
+  MXN: 1 / 19.7,
+  COP: 1 / 3493,
   PEN: 1 / 3.44,
   // Added 2026-09-11: Peru's OECE data is genuinely multi-currency and a real
   // import turned up 7 EUR and 2 GBP tenders. Without a rate, convertToUsd()
